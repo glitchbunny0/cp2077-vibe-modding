@@ -18,11 +18,11 @@
 [[git]]
 name = "cet"
 url = "https://github.com/maximegmd/CyberEngineTweaks"
-ref = "v1.38.1"
+ref = "v1.39.2"
 submodules = true
 group = "core"
 layer = "Lua runtime"
-note = "Cyber Engine Tweaks: Lua over the game's scripting RTTI, Observe/Override hooks, console, TweakDB editor, ImGui overlay. 1.38.0 is the first 2.5 build."
+note = "Cyber Engine Tweaks: Lua over the game's scripting RTTI, Observe/Override hooks, console, TweakDB editor, ImGui overlay. 1.39.2 is the 2.51 build; 1.38.x was 2.5."
 
 [[git]]
 name = "asi-loader"

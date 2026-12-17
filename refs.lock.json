@@ -33,13 +33,13 @@
   "cet": {
     "kind": "git",
     "url": "https://github.com/maximegmd/CyberEngineTweaks",
-    "ref": "v1.38.1",
-    "commit": "213151fa22c79182922a08a44e4a44d44739d1cd",
-    "commit_date": "2026-10-26T01:11:23+01:00",
-    "fetched_at": "2026-10-27T20:25:13+00:00",
-    "bytes": 66745955,
+    "ref": "v1.39.2",
+    "commit": "6cc0edddf1f6678798017201b469e81155fc9ff2",
+    "commit_date": "2026-12-14T16:00:17+01:00",
+    "fetched_at": "2026-12-17T21:10:32+00:00",
+    "bytes": 67316898,
     "submodules": {
-      "vendor/RED4ext.SDK": "5246e659d783e5834cc08a90e56c8932c9ed3449"
+      "vendor/RED4ext.SDK": "bbfb4d09a8255da54909c3d8c544e34e5901bc6b"
     }
   },
   "cet-examples": {
