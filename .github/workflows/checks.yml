@@ -57,3 +57,37 @@ jobs:
             done
             echo "$f: ok"
           done
+
+  cetmod:
+    runs-on: ubuntu-24.04  # ubuntu-latest has no Python 3.9 for setup-python
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Lua 5.4
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lua5.4
+      - name: LuaJIT (CET's Lua), through lupa
+        run: pip install lupa
+      - name: Install (cetmod, and uvmod.core from the pinned commit)
+        run: pip install .
+      - name: Bridge syntax
+        run: for f in cetmod/bridge/VibeBridge/*.lua tests/*.lua; do luac5.4 -p "$f"; done
+      - name: Client and bridge, end to end
+        run: LUA=lua5.4 python -m unittest discover -s tests -v
+      - name: Installed, and refuses cleanly without settings
+        run: |
+          cetmod help | grep -q 'cetmod mcp'
+          out="$(CETMOD_CONFIG=/nonexistent cetmod status 2>&1)" && exit 1
+          grep -q 'CETMOD_CET is not set' <<<"$out"
+          out="$(CETMOD_CONFIG=/nonexistent CETMOD_CET=/nonexistent cetmod status 2>&1)" && exit 1
+          grep -q 'CETMOD_CET is not a folder' <<<"$out"
+          pkg="$(cd / && python -c 'import cetmod, os; print(os.path.dirname(cetmod.__file__))')"
+          case "$pkg" in "$GITHUB_WORKSPACE"*) echo "cetmod came from the checkout, not the install: $pkg"; exit 1;; esac
+          for f in init.lua vibebridge_core.lua handlers.lua serializer.lua cetbridge_fixes.lua LICENSE.CETBridge; do
+            test -f "$pkg/bridge/VibeBridge/$f" || { echo "missing from the package: $f"; exit 1; }
+          done
