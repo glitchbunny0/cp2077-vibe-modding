@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cetmod"
+version = "0.1.0.dev0"
+description = "Vibe modding for Cyberpunk 2077: run Lua live in the running game through Cyber Engine Tweaks, from a CLI or an MCP server"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "glitchbunny0" }]
+keywords = ["cyberpunk-2077", "cyber-engine-tweaks", "modding", "mcp", "lua", "ai-agents"]
+classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License"]
+# cetmod builds only on uvmod.core (CORE_API 1). Pinned to a commit of the core-split branch until uvmod 0.3.0 is
+# tagged; then this becomes @v0.3.0.
+dependencies = [
+    "unreal-vibe-modding @ git+https://github.com/glitchbunny0/unreal-vibe-modding@d4a7864b53f5afa118bc381ac4b9eda7694790a3",
+]
+
+[project.scripts]
+cetmod = "cetmod.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/glitchbunny0/cp2077-vibe-modding"
+
+[tool.setuptools.packages.find]
+include = ["cetmod*"]
+
+[tool.setuptools.package-data]
+cetmod = ["bridge/VibeBridge/*"]
