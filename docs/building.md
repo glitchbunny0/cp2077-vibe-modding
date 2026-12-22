@@ -36,10 +36,20 @@ Inside a script, enter the VS developer shell with `Microsoft.VisualStudio.DevSh
 
 `tools/windows/build-cet.ps1` fetches the pinned commits (CET plus its release tag, because CET's
 `xmake.lua` reads its version from `git describe`), builds `version.dll` and
-`cyber_engine_tweaks.asi`, and stages them with CET's scripts, fonts, license file and the two
-TweakDB name tables from `refs/wolvenkit` (`WolvenKit.Common/Resources`, tag 9.1.0) in the game
-layout. `tools/windows/install-stage.ps1` copies a stage into the game and writes a record that
-`-Uninstall` uses to restore the folder exactly (install is exercised; `-Uninstall` not yet). The
+`cyber_engine_tweaks.asi`, and stages them with CET's scripts, fonts, license files and the two
+TweakDB name tables from `refs/wolvenkit` (`WolvenKit.Common/Resources`: tag 9.1.0 for CET v1.38.1,
+10.0.0-beta.1 for v1.39.2) in the game layout. It checks every file staged from CET's tree against
+the tagged commit. Each CET version has its own source tree and stage (`stage\cet-1.39.2`), so an
+older stage stays usable. The xmake packages do not float: xmake gets a home folder of its own under
+the work folder, with xmake-repo checked out at the commit `-XmakeRepoCommit` names, and the script
+refuses a lock that names another commit or a fribidi older than 1.0.13. The commit in the locks here,
+`747ff46a40bcfa847704671da22afa3b27494a22`, has fribidi 1.0.17. Two things stay outside that pin: the
+build tools (python, ninja) come as ready-made binaries, and xmake's python package fetches the current
+pip, setuptools and wheel. `refs.lock.json` pins CET v1.39.2, which is for patch 2.51; for patch 2.5 pass
+v1.38.1 (`213151fa22c79182922a08a44e4a44d44739d1cd`) and its name tables. This version of the script has
+passed a dry run with stand-in compilers and has not built on Windows yet.
+
+`tools/windows/install-stage.ps1` copies a stage into the game and writes a record that `-Uninstall` uses to restore the folder exactly (install is exercised; `-Uninstall` not yet). The
 xmake package versions and the xmake-repo commit of each build are kept in `locks/`.
 
 | Date | What | Commits | Outputs (sha256) | Result |
