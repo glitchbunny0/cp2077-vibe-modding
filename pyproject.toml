@@ -12,10 +12,10 @@ requires-python = ">=3.9"
 authors = [{ name = "glitchbunny0" }]
 keywords = ["cyberpunk-2077", "cyber-engine-tweaks", "modding", "mcp", "lua", "ai-agents"]
 classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License"]
-# cetmod builds only on uvmod.core (CORE_API 1). Pinned to a commit of the core-split branch until uvmod 0.3.0 is
-# tagged; then this becomes @v0.3.0.
+# cetmod builds only on uvmod.core (CORE_API 1). Pinned to a commit until uvmod 0.3.0 is tagged; then this
+# becomes @v0.3.0. The pinned uvmod must not call itself 0.2.0: pip would then keep an installed 0.2.0, without a core.
 dependencies = [
-    "unreal-vibe-modding @ git+https://github.com/glitchbunny0/unreal-vibe-modding@d4a7864b53f5afa118bc381ac4b9eda7694790a3",
+    "unreal-vibe-modding @ git+https://github.com/glitchbunny0/unreal-vibe-modding@b20b388595dbc4607f71b81e5c736e5ea0267d15",
 ]
 
 [project.scripts]
