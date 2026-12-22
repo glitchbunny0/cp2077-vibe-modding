@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import ast
 import importlib
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -13,7 +14,7 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import cetmod  # noqa: E402
-from cetmod import cli  # noqa: E402
+from cetmod import cli, mcp  # noqa: E402
 from uvmod.core import CORE_API  # noqa: E402
 from uvmod.core.config import keys_for  # noqa: E402
 
@@ -76,6 +77,16 @@ class OwnEngineOnly(unittest.TestCase):
         self.assertNotIn("CETMOD_SHOTS", keys_for(cetmod.APP))
         for word in ("CETMOD_SHOTS", "Saved/", "UE4SS", "Unreal", "UVMOD_"):
             self.assertNotIn(word, cli.HELP)
+
+    def test_tools_and_bridge_name_no_other_tool(self):
+        # What an agent reads (the MCP tools) and what the player reads in CET's console (the bridge) say cetmod.
+        listed = mcp.Server().handle({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})["result"]["tools"]
+        texts = {"MCP tools": json.dumps(listed), "MCP instructions": mcp.INSTRUCTIONS}
+        for path in sorted((ROOT / "cetmod" / "bridge" / "VibeBridge").glob("*.lua")):
+            texts[path.name] = path.read_text(encoding="utf-8")
+        for where, content in texts.items():
+            for word in ("UE4SS", "uvmod", "UVMOD_"):
+                self.assertFalse(word in content, f"{where}: names {word}")
 
 
 if __name__ == "__main__":

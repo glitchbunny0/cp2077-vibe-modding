@@ -39,8 +39,7 @@ class Game(Session):
         return [f for f in facts if f]
 
     def status_texts(self, st) -> dict:
-        return {"game_unknown": "game: unknown (no *-Shipping.exe beside the ue4ss folder; set CETMOD_PROCESS)",
-                "repl_missing": "repl: no LuaRepl folder in mods/VibeBridge (cetmod install-bridge)"}
+        return {"repl_missing": "repl: no LuaRepl folder in mods/VibeBridge (cetmod install-bridge)"}
 
     def screenshot(self, out: str | None = None, mod: str | None = None, ui: bool = True) -> str:
         """The game's window copied from the screen, as the player sees it (CET has no screenshot call of its own);

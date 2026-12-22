@@ -33,7 +33,7 @@ TEXTS: dict[str, Any] = {
     "lua_limit_ms": "Checked but not enforced by CET; default 250.",
     "lua_mod": "Mod whose Lua state runs the code (see `mods`). Default: CETMOD_MOD or the only mod.",
     "mods": "Lists the mods whose Lua state `lua` can run code in.",
-    "status": "Is the game running, which REPL answers (UE4SS's own or the VibeBridge mod), the settings that matter.",
+    "status": "Is the game running, does VibeBridge answer (its and CET's versions), the settings that matter.",
     "log": "The last lines of CET's scripting.log (mods loading, their prints and errors), optionally only those matching a regular expression (case-insensitive).",
     "screenshot": ("Copies the game's window from the screen as the player sees it (HUD and menus included) and returns "
                    "the image. Look at the game yourself instead of asking the player to describe it. While another "

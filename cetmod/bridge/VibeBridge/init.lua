@@ -1,5 +1,6 @@
---[[ VibeBridge for Cyber Engine Tweaks — answers the LuaRepl protocol (docs/protocol.md), so `uvmod` and its MCP
-     server can drive Cyberpunk 2077. It runs code in its own environment (CET gives every mod its own).
+--[[ VibeBridge for Cyber Engine Tweaks — answers the LuaRepl protocol, so `cetmod` and its MCP server can
+     drive Cyberpunk 2077 (docs/cetmod.md; the protocol: docs/protocol.md in unreal-vibe-modding). It runs code in its
+     own environment (CET gives every mod its own).
 
      While it runs it keeps LuaRepl/bridge.json in its folder fresh (a heartbeat) and takes one request at a time from
      LuaRepl/bridge.request.json, runs it in onUpdate, and writes LuaRepl/<id>.response.json. CET lets a mod read and
@@ -7,7 +8,7 @@
 
      For requests it offers, besides everything CET gives a mod:
        vb.json(value [, depth])       JSON text for any value (tables, game objects, CET's types, 64-bit numbers)
-       vb.chunks(text)                a long text as several return values, which uvmod joins again
+       vb.chunks(text)                a long text as several return values, which cetmod joins again
        vb.query(name [, args])        run one of CETBridge's game handlers; JSON {"ok":..,"result"|"error":..}
        vb.handlers()                  their names
        cetbridge                      the handlers themselves (handlers.lua, from CETBridge: MIT, see LICENSE.CETBridge,
@@ -17,7 +18,7 @@
      CET mod (which includes writing files and loading DLLs). There is no network listener. Never ship it to players. ]]
 
 local VERSION = "0.1.0"
-local MOD = "VibeBridge" -- CET names a mod after its folder; uvmod installs it as mods/VibeBridge
+local MOD = "VibeBridge" -- CET names a mod after its folder; cetmod installs it as mods/VibeBridge
 local POLL_SECONDS, BEAT_SECONDS = 0.025, 1.0
 local FOLDER = "LuaRepl/"
 local SLOT, INFO = FOLDER .. "bridge.request.json", FOLDER .. "bridge.json"
@@ -144,7 +145,7 @@ local running, since_poll, since_beat = false, 0, 0
 
 registerForEvent("onInit", function()
     if not heartbeat() then
-        log("v%s NOT running: the folder %s does not exist in the mod (uvmod install-bridge creates it); reload mods after creating it",
+        log("v%s NOT running: the folder %s does not exist in the mod (cetmod install-bridge creates it); reload mods after creating it",
             VERSION, FOLDER)
         return
     end
