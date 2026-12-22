@@ -6,7 +6,7 @@ license: MIT
 
 # Cyberpunk 2077 vibe modding (patch 2.5, CET 1.38.1)
 
-Measured facts for writing Cyber Engine Tweaks (CET) Lua against Cyberpunk 2077 patch 2.5 (game version 3.0.88.46235), and the rules that keep a running game alive. The tool that sends code to the game is `uvmod` with `UVMOD_CET` set. Its skill, `cet-vibe-modding` (`skills/cet-vibe-modding/` in [unreal-vibe-modding](https://github.com/glitchbunny0/unreal-vibe-modding)), covers how to send code and read answers. This skill covers what the code can safely do.
+Measured facts for writing Cyber Engine Tweaks (CET) Lua against Cyberpunk 2077 patch 2.5 (game version 3.0.88.46235), and the rules that keep a running game alive. The tool that sends code to the game is `cetmod` (CLI and MCP server, in the same kit). Its skill, `cet-vibe-modding` (`skills/cet-vibe-modding/`), covers how to send code and read answers. This skill covers what the code can safely do.
 
 ## When to use
 
@@ -35,7 +35,7 @@ Measured facts for writing Cyber Engine Tweaks (CET) Lua against Cyberpunk 2077 
 
 ## Where things are
 
-- The kit ([cp2077-vibe-modding](https://github.com/glitchbunny0/cp2077-vibe-modding); paths below are relative to its root): `docs/landscape.md` (what each tool does, 2.5 status), `docs/where-to-look.md` (question to file), `docs/crash-probing.md` (freeze and crash triage), `docs/building.md` (toolchain and framework builds), `docs/reviews.md` (source verdicts), `AGENTS.md` (rules).
+- The kit ([cp2077-vibe-modding](https://github.com/glitchbunny0/cp2077-vibe-modding); paths below are relative to its root): `docs/landscape.md` (what each tool does, 2.5 status), `docs/cetmod.md` (using cetmod), `docs/where-to-look.md` (question to file), `docs/crash-probing.md` (freeze and crash triage), `docs/building.md` (toolchain and framework builds), `docs/reviews.md` (source verdicts), `AGENTS.md` (rules).
 - The 2.5 scripts, RTTI dump and archive indexes are not in this repository. `references/engine-sources.md` says how to get them.
 - Upstream sources are fetched into the gitignored `refs/` folder by `tools/fetch_refs.py sync`.
 - CET's folder in the game is `<game>/bin/x64/plugins/cyber_engine_tweaks`. Mods live in its `mods/` folder.
@@ -79,4 +79,4 @@ works, one that crashes, a convention), or find a fact here wrong on your patch:
    with the game patch and CET version, plus the Lua that ran. Generic engine behaviour only; leave out the player's
    own mod design, machine details and story content.
 3. Open the pull request from the player's fork of the kit (`CONTRIBUTING.md` there says what goes where). A new
-   ready-made game call belongs in uvmod instead (its `CONTRIBUTING.md`).
+   ready-made game call is a cetmod handler (same file, "A new CET game handler").

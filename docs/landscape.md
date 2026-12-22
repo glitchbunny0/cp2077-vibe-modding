@@ -67,12 +67,12 @@ Existing bridges, prior art for ours:
   fork of CETBridge for live tools. Windows only, built against WolvenKit 8.18.
 - **wolvenkit-mcp** (Y4rd13): TypeScript MCP server over the WolvenKit CLI.
 
-**Ours: `uvmod` with `UVMOD_CET`** (unreal-vibe-modding, from version 0.2.0). A CET build of VibeBridge
-answers uvmod's LuaRepl protocol from `mods/VibeBridge/LuaRepl`, so the Unreal tooling's local and
-SSH transports, crash triage, journal and MCP server carry over; CETBridge's 34 game handlers ride
-along unmodified (WkMCP's fixed copy, reviewed in `docs/reviews.md`) behind `uvmod cet` and the
-MCP tool `cet`, with a fixes file that repairs the twelve that fail on 2.5 (two of them with fixes from WkMCP pull request #12) and adds `overview`
-(eddies, district, wanted level, time, tracked quest). Live on 2.5: a 30-50 ms round trip per request on the game PC, about 0.9 s over SSH. CET gives mods no debug library, so
+**Ours: `cetmod`** (in this repository, `docs/cetmod.md`; until uvmod 0.2.0 it was `uvmod` with `UVMOD_CET`).
+A CET build of VibeBridge answers the LuaRepl protocol from `mods/VibeBridge/LuaRepl`, and the client is
+built on `uvmod.core`, so the Unreal tooling's local and SSH transports, crash triage, journal and MCP
+server carry over; CETBridge's 34 game handlers ride along unmodified (WkMCP's fixed copy, reviewed in
+`docs/reviews.md`) behind `cetmod query` and the MCP tool `query`, with a fixes file that repairs the twelve that fail on 2.5 (two of them with fixes from WkMCP pull request #12) and adds `overview`
+(eddies, district, wanted level, time, tracked quest). Live on 2.5 (as uvmod 0.2.0): a 30-50 ms round trip per request on the game PC, about 0.9 s over SSH. CET gives mods no debug library, so
 a request cannot be interrupted; screenshots copy the game window and refuse while another
 window is in front.
 

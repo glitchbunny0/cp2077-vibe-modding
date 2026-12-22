@@ -4,14 +4,17 @@ Vibe modding for Cyberpunk 2077: let an AI coding agent run Lua inside your runn
 build a mod with you in small, checked steps. You play and say what you want; the agent probes the game, writes the
 code, and verifies it live.
 
-This repository is the kit around the tool. The tool itself is
-[`uvmod`](https://github.com/glitchbunny0/unreal-vibe-modding) (CLI and MCP server), which reaches the game through
-[Cyber Engine Tweaks](https://github.com/maximegmd/CyberEngineTweaks) (CET) and a small CET mod, VibeBridge. Here you
-get what an agent needs to use it well:
+This repository holds the tool and the kit around it:
 
-- **An agent skill** ([`skills/cp2077-vibe-modding`](skills/cp2077-vibe-modding/SKILL.md)): the game's script API as
-  measured live on patch 2.5 with CET 1.38.1. Calling conventions, the calls that crash or freeze the game, the HUD
-  and ink widgets, effects, devices, on-screen text and phone calls, screenshots under HDR, and custom meshes.
+- **`cetmod`** ([docs/cetmod.md](docs/cetmod.md)), a command-line tool and an MCP server: run Lua in the game, call 35
+  ready-made game handlers, read the log, take screenshots, push mods, start and stop the game, and find out why it
+  died. It reaches the game through [Cyber Engine Tweaks](https://github.com/maximegmd/CyberEngineTweaks) (CET) and a
+  small CET mod, VibeBridge.
+- **Two agent skills**: [`skills/cet-vibe-modding`](skills/cet-vibe-modding/SKILL.md), how to drive the game with
+  `cetmod` without freezing it, and [`skills/cp2077-vibe-modding`](skills/cp2077-vibe-modding/SKILL.md), the game's
+  script API as measured live on patch 2.5 with CET 1.38.1. Calling conventions, the calls that crash or freeze the
+  game, the HUD and ink widgets, effects, devices, on-screen text and phone calls, screenshots under HDR, and custom
+  meshes.
 - **The upstream sources and docs, pinned** (`refs.toml`, `tools/fetch_refs.py`): CET, RED4ext, redscript, TweakXL,
   ArchiveXL, Codeware, WolvenKit, NativeDB's RTTI dump, the existing agent bridges, CDPR's script and tweak sources as
   REDmod ships them, and the community wikis as markdown, all mirrored locally so an agent can read them offline.
@@ -23,48 +26,55 @@ get what an agent needs to use it well:
   `tools/windows/`): source review verdicts, and scripts that build CET with its ASI loader, RED4ext and an
   archives-only RedHotTools for 2.5 from pinned commits and install them with a record that undoes the install.
 
-> **Status:** works on patch 2.5 (game version 3.0.88.46235, GOG, Windows) with CET 1.38.1, CLI and MCP: with the agent
-> on the game PC itself (Python 3.13; Lua, game handlers, log, crash report and screenshots; 30-50 ms round trip per request) and
-> on another machine over SSH. Not tried yet: Steam and Epic installs, Linux with Proton. Please report what you find.
+> **Status:** worked live on patch 2.5 (game version 3.0.88.46235, GOG, Windows) with CET 1.38.1, CLI and MCP: with the
+> agent on the game PC itself (Python 3.13; Lua, game handlers, log, crash report and screenshots; 30-50 ms round trip
+> per request) and on another machine over SSH. That was while this code was still part of `uvmod` 0.2.0; as `cetmod` it
+> has passed its tests outside the game and not yet run in it. Not tried yet: patch 2.51, Steam and Epic installs, Linux
+> with Proton. Please report what you find.
 
 ## Quick start
 
-You need the game on Windows, Python 3.9 or later, and an agent that speaks MCP (Claude Code, Codex, Cursor, Hermes,
-...).
+You need the game on Windows, Python 3.9 or later, git (pip fetches with it), and an agent that speaks MCP (Claude Code,
+Codex, Cursor, Hermes, ...).
 
-1. **Install CET** v1.38.0 or later (the first releases for patch 2.5), from
-   [its releases](https://github.com/maximegmd/CyberEngineTweaks/releases) or Nexus Mods, and start the game once so CET
-   sets itself up. (Prefer building it yourself? See [Building from source](#building-from-source).)
-2. **Install uvmod** and point it at CET's folder:
+1. **Install CET** in the version for your game patch, from
+   [its releases](https://github.com/maximegmd/CyberEngineTweaks/releases) or Nexus Mods: v1.38.0 or v1.38.1 for 2.5,
+   v1.39.2 for 2.51. Start the game once so CET sets itself up. (Prefer building it yourself? See
+   [Building from source](#building-from-source).)
+2. **Install cetmod** and point it at CET's folder:
 
    ```sh
-   pip install git+https://github.com/glitchbunny0/unreal-vibe-modding
+   pip install git+https://github.com/glitchbunny0/cp2077-vibe-modding
    ```
 
-   In `%USERPROFILE%\.config\uvmod\config` (or as an environment variable):
+   This also installs [`unreal-vibe-modding`](https://github.com/glitchbunny0/unreal-vibe-modding), the same tool for
+   Unreal Engine games: cetmod runs on its engine-neutral core.
+
+   In `%USERPROFILE%\.config\cetmod\config` (or as an environment variable):
 
    ```ini
-   UVMOD_CET=C:\Program Files (x86)\Steam\steamapps\common\Cyberpunk 2077\bin\x64\plugins\cyber_engine_tweaks
+   CETMOD_CET=C:\Program Files (x86)\Steam\steamapps\common\Cyberpunk 2077\bin\x64\plugins\cyber_engine_tweaks
    ```
 
-3. **Install VibeBridge** and load it: `uvmod install-bridge`, then start the game (or click "Reload all mods" in CET's
-   overlay). Check with `uvmod status`, then try `uvmod cet overview` in a loaded save.
-4. **Connect your agent** to `uvmod mcp`. With Claude Code: `claude mcp add uvmod -- uvmod mcp`. Elsewhere, the usual
+3. **Install VibeBridge** and load it: `cetmod install-bridge`, then start the game (or click "Reload all mods" in CET's
+   overlay). Check with `cetmod status`, then try `cetmod query overview` in a loaded save.
+4. **Connect your agent** to `cetmod mcp`. With Claude Code: `claude mcp add cetmod -- cetmod mcp`. Elsewhere, the usual
    MCP entry:
 
    ```json
-   { "mcpServers": { "uvmod": { "command": "uvmod", "args": ["mcp"] } } }
+   { "mcpServers": { "cetmod": { "command": "cetmod", "args": ["mcp"] } } }
    ```
 
-5. **Give it the skills**: copy [`skills/cp2077-vibe-modding`](skills/cp2077-vibe-modding) from this repository and
-   [`skills/cet-vibe-modding`](https://github.com/glitchbunny0/unreal-vibe-modding/tree/main/skills/cet-vibe-modding)
-   from uvmod's into your agent's skills folder (for Claude Code, `~/.claude/skills/`). The first holds the game
-   facts, the second how to drive the game with uvmod without freezing it.
-6. **Optional, recommended: the sources.** Clone this repository and run `tools/fetch_refs.py sync` (about 370 MB; git
-   and Python 3.11 or later). The agent then reads CET's and the game's own scripts instead of guessing, with
+5. **Give it the skills**: clone this repository (`git clone https://github.com/glitchbunny0/cp2077-vibe-modding`) and
+   copy both folders in [`skills/`](skills) into your agent's skills folder (for Claude Code, `~/.claude/skills/`).
+   `cp2077-vibe-modding` holds the game facts, `cet-vibe-modding` how to drive the game with cetmod without freezing it.
+6. **Optional, recommended: the sources.** In the clone, run `tools/fetch_refs.py sync` (about 370 MB; git and
+   Python 3.11 or later). The agent then reads CET's and the game's own scripts instead of guessing, with
    `docs/where-to-look.md` as its map.
 
 Then ask for something small first ("show me what I'm looking at", "put a message on screen") and work up from there.
+
+You used `uvmod` with `UVMOD_CET` before? [docs/cetmod.md](docs/cetmod.md#coming-from-uvmod-020) lists what changed.
 
 ## Getting the sources
 
@@ -96,15 +106,16 @@ script and tweak sources as REDmod ships them, and the modding, scripting, Wolve
 
 ## Building from source
 
-The release builds of CET and the other frameworks are what most players use, and they work with uvmod. If you only
+The release builds of CET and the other frameworks are what most players use, and they work with cetmod. If you only
 run code you built from source you read, as this project does on its own test machine:
 
 - `docs/review-brief.md` is the read-only malware review brief used for every third-party repo, and `docs/reviews.md`
   records each verdict with the commit it covers.
 - `docs/building.md` lists the Windows toolchain and how each project builds; `tools/windows/toolchain-smoke.ps1`
   checks the toolchain.
-- `tools/windows/build-cet.ps1` builds CET and its ASI loader from the pinned commits into a staged game layout;
-  `tools/windows/build-red4ext-rht.ps1` does the same for RED4ext and RedHotTools' archive hot reload, ported to 2.5 by
+- `tools/windows/build-cet.ps1` builds CET and its ASI loader from the pinned commits into a staged game layout. The
+  pinned CET is v1.39.2, for patch 2.51; for 2.5, build v1.38.1 (commits in `docs/building.md`).
+- `tools/windows/build-red4ext-rht.ps1` does the same for RED4ext and RedHotTools' archive hot reload, ported to 2.5 by
   `patches/red-hot-tools/`.
 - `tools/windows/install-stage.ps1` installs a stage into the game and writes a record of every file it added;
   `-Uninstall -Record <file>` is meant to restore the folder from it (not exercised yet).
@@ -114,7 +125,10 @@ run code you built from source you read, as this project does on its own test ma
 
 | Path | What |
 |---|---|
-| `skills/cp2077-vibe-modding/` | The agent skill: measured 2.5 facts, rules that keep the game alive |
+| `cetmod/`, `tests/`, `pyproject.toml` | The tool: CLI, MCP server and the VibeBridge CET mod, with its tests |
+| `docs/cetmod.md` | Using cetmod: handlers, limits, how it talks to the game, coming from uvmod |
+| `skills/cet-vibe-modding/` | Agent skill: driving the game with cetmod |
+| `skills/cp2077-vibe-modding/` | Agent skill: measured 2.5 facts, rules that keep the game alive |
 | `refs.toml`, `refs.lock.json` | Every upstream source with its pin and why it is here; the resolved commits and digests |
 | `tools/fetch_refs.py` | Clones and mirrors everything into `refs/` (stdlib Python + git) |
 | `refs/` | The clones and doc mirrors (gitignored, never committed) |
@@ -130,10 +144,9 @@ run code you built from source you read, as this project does on its own test ma
 
 ## Contributing
 
-New facts, crash rules, source pins, reviews and build scripts are welcome as pull requests; `CONTRIBUTING.md` says
-what goes where and the bar a fact has to meet. The skill asks your agent to offer back what it measures, so the usual
-path is: your agent finds something, asks you, and opens the PR from your fork. New ready-made game calls and tool
-changes go to [uvmod](https://github.com/glitchbunny0/unreal-vibe-modding).
+New facts, crash rules, game handlers, source pins, reviews and build scripts are welcome as pull requests;
+`CONTRIBUTING.md` says what goes where and the bar a fact has to meet. The skill asks your agent to offer back what it
+measures, so the usual path is: your agent finds something, asks you, and opens the PR from your fork.
 
 ## Legal
 

@@ -36,8 +36,8 @@ in CET's `onUpdate`, with the full power of a CET mod. A crash ends the player's
   the engine's watchdog kills the game after 120 s. Schedule at least a millisecond ahead.
 
 The game's measured 2.5 API (calling conventions, HUD and ink, effects, devices, on-screen text and phone calls,
-screenshots under HDR, custom meshes) is the `cp2077-vibe-modding` skill in the
-[cp2077-vibe-modding](https://github.com/glitchbunny0/cp2077-vibe-modding) kit. Load it before writing anything beyond
+screenshots under HDR, custom meshes) is the `cp2077-vibe-modding` skill, in the same
+[kit](https://github.com/glitchbunny0/cp2077-vibe-modding) as this one. Load it before writing anything beyond
 a quick probe.
 
 ## How to find out what the game does
@@ -46,7 +46,7 @@ a quick probe.
   what the player looks at (`get_scanner_info`), TweakDB (search by name, records with their fields), types
   (`dump_type` lists a class's functions with signatures), quest facts, and observing a game function's calls. The
   weather cannot be set on patch 2.5 (`set_weather` says so). When a probe you wrote would be worth having as a handler
-  for everyone, offer the player to contribute it (`CONTRIBUTING.md`, "A new CET game handler").
+  for everyone, offer the player to contribute it (the kit's `CONTRIBUTING.md`, "A new CET game handler").
 - **CET's calling conventions.** A game function's out parameters come back as extra return values, success first:
   `local ok, items = ts:GetItemList(player)`. A record's `DisplayName()` is a LocKey CName: read it with
   `Game.GetLocalizedTextByKey(record:DisplayName())`.

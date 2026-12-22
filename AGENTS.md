@@ -4,12 +4,13 @@ Rules for any agent working in this repository.
 
 ## What this is
 
-A kit for modding Cyberpunk 2077 (REDengine 4) with an agent: the upstream tools and documentation
-it studies, notes on what they can do, the agent skill with the game's measured API
-(`skills/cp2077-vibe-modding/`), and scripts that build and install the frameworks from reviewed
-source. The bridge that lets an agent drive a running game is `uvmod` with `UVMOD_CET`
-(github.com/glitchbunny0/unreal-vibe-modding). Patch target: **2.5** (game version 3.0.88.46235,
-released 2026-10-22).
+A kit for modding Cyberpunk 2077 (REDengine 4) with an agent: the tool that drives the running game
+(`cetmod/`, a CLI and MCP server; `docs/cetmod.md`), the upstream tools and documentation it
+studies, notes on what they can do, the agent skills (`skills/cp2077-vibe-modding/` with the game's
+measured API, `skills/cet-vibe-modding/` on using cetmod), and scripts that build and install the
+frameworks from reviewed source. cetmod is built on `uvmod.core` from
+github.com/glitchbunny0/unreal-vibe-modding and imports nothing else of it. Patch target: **2.5**
+(game version 3.0.88.46235, released 2026-10-22).
 
 ## refs/ is upstream, not ours
 
@@ -38,7 +39,7 @@ repository. Write paths relative to the game directory
 
 ## Conventions
 
-- Python: standard library only unless a dependency is clearly worth it.
+- Python: standard library only unless a dependency is clearly worth it (cetmod's one is `uvmod.core`).
 - `skills/`: every game fact says how it is known: measured (ran in the game, with patch and CET version), static
   (read from the scripts or the RTTI dump) or untested. A wrong fact there crashes someone's game. The full bar and
   what goes where: `CONTRIBUTING.md`.

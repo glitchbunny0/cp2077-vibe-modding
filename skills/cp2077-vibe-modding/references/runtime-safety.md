@@ -6,11 +6,11 @@ Each rule carries its measured reason. The short form is in SKILL.md.
 
 - **Watchdog.** RED4ext's crash report (`<game>/red4ext/logs/red4ext-*.log`) shows `Watchdog timeout! (120 seconds)` from `engineWatchdog.cpp` when the main thread does not finish a frame for 120 s. The engine ends itself. This is a hang, not a crash. No minidump is written, and the hang began about 120 s before that line.
 - **Crash record.** The game writes `CrashInfo.json` in `%LOCALAPPDATA%\CD Projekt Red\Cyberpunk 2077` on every crash, watchdog exits included. It holds the UTC crash time, the session length and an out-of-memory flag.
-- **Hang clock.** A mod that rewrites a heartbeat file from `onUpdate` dates a hang. uvmod's VibeBridge rewrites its heartbeat (`mods/VibeBridge/LuaRepl/bridge.json`) about once a second. Its last write time is the last frame Lua saw.
+- **Hang clock.** A mod that rewrites a heartbeat file from `onUpdate` dates a hang. VibeBridge (cetmod's CET mod) rewrites its heartbeat (`mods/VibeBridge/LuaRepl/bridge.json`) about once a second. Its last write time is the last frame Lua saw.
 - **Mod logs lag.** CET writes `scripting.log` and a mod's own log only when a warning flushes them. Recent info lines can be missing. Read the heartbeat instead.
 - **No dump on a watchdog kill.** The ASI loader writes local minidumps only while `bin/x64/CrashDumps` exists. Whether a watchdog exit would dump through that path is untested.
 - **Windows Error Reporting** re-logs old queued reports in bursts. Date its events by the `EventTime` inside each `Report.wer`, not by the Application log.
-- **A screenshot cannot hang the game.** `uvmod shot` only copies the screen.
+- **A screenshot cannot hang the game.** `cetmod shot` only copies the screen.
 
 ## Crash rules (measured)
 

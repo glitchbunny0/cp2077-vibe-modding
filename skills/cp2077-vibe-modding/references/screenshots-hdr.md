@@ -2,7 +2,7 @@
 
 ## Why normal grabs look wrong
 
-- Every integer grab clips at SDR white. That includes `uvmod shot` (CET), a GDI `CopyFromScreen` capture, and ffmpeg's `ddagrab` in both 8-bit and 10-bit. Windows converts the frame to SDR and clips the highlights: the picture is too bright, with blown highlights.
+- Every integer grab clips at SDR white. That includes `cetmod shot`, a GDI `CopyFromScreen` capture, and ffmpeg's `ddagrab` in both 8-bit and 10-bit. Windows converts the frame to SDR and clips the highlights: the picture is too bright, with blown highlights.
 - ffmpeg's `ddagrab` tags integer formats as sRGB, as Microsoft's documentation describes. The tag is wrong for an HDR frame.
 
 ## Capturing the HDR range
@@ -32,4 +32,4 @@ The numpy version of this recipe produced a natural-looking frame.
 
 - Capture tools refuse to grab unless the game window is in front. That is a guard, not a bug. Ask the player to switch windows.
 - In a window that is not 16:9, the game renders a 16:9 image with pillarbox bars. Crop the bars before analysis.
-- `uvmod shot --burst` is UE4SS-only. It is not available for CET.
+- `cetmod shot` takes one picture at a time. It has no burst mode.
